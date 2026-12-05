@@ -1,0 +1,23 @@
+{
+  "name": "olu-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "start": "tsx --env-file-if-exists=.env src/server.ts"
+  },
+  "keywords": [],
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "@solana/web3.js": "^3.2.1",
+    "grammy": "^1.48.0",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
