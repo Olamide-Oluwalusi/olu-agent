@@ -27,7 +27,7 @@ function buildDeterministicMemo(audit: TokenAuditReport): string {
     `<b>Forensic Signals:</b>`,
     flags || "• No major anomalies detected.",
     ``,
-    `📊 Verify Pool: ${audit.geckoTerminalUrl}`,
+    `📊 Verify Pool: <a>${audit.geckoTerminalUrl}</a>`,
     `<i>Data by CoinGecko API</i>`,
   ].join("\n");
 }

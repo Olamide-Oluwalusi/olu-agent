@@ -7,13 +7,12 @@
 **Olu** (Yoruba for *"Chief"*) is an autonomous AI research and risk-monitoring agent built for Solana. It continuously scans DEX pools via CoinGecko's on-chain Megafilter, computes deterministic risk and wash-trading scores, and delivers grounded due-diligence memos via Telegram, a live web monitor, and Solana Actions (Blinks).
 
 - **Live Web Scout Feed & API:** [https://olu-agent.onrender.com](https://olu-agent.onrender.com)
-- **Live Telegram Bot:** [t.me/<YOUR_BOT_USERNAME>](https://t.me<YOUR_BOT_USERNAME>) *(replace `<YOUR_BOT_USERNAME>` with your bot handle)*
-
+- **Live Telegram Bot:** [t.me/olu_agent_bot](https://t.me/olu_agent_bot)
 ---
 
 ## Try It Live (Zero Setup)
 
-1. **Test on Telegram:** Open **[t.me/<YOUR_BOT_USERNAME>](https://t.me<YOUR_BOT_USERNAME>)**, press **Start**, and send:
+1. **Test on Telegram:** Open **[t.me/olu_agent_bot](https://t.me/olu_agent_bot)**, press **Start**, and send:
    - **`/scout`** — Triggers an immediate live scan of active Solana pools via CoinGecko Megafilter.
    - **`/audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`** — Runs a full forensic liquidity & wash-trading audit on BONK.
    - **Paste any Solana token mint address directly** (e.g., `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN`) to get an instant risk verdict and GeckoTerminal verification link.
@@ -75,7 +74,7 @@ CoinGecko API powers every stage of Olu's autonomous discovery and forensic pipe
 
 ### 1. Clone & Install
 ```bash
-git clone https://github.com
+git clone https://github.com/Olamide-Oluwalusi/olu-agent
 cd olu-agent
 npm install
 ```
