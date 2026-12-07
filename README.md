@@ -59,3 +59,17 @@ npm run dev
 ```
 - Open `http://localhost:3001` for the live autonomous scout feed.
 - Message your Telegram bot with `/scout` or `/audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`.
+
+
+## Try It Live on Telegram
+
+Test **Olu** immediately without installing anything:
+
+1. Open the live bot on Telegram: **[t.me/<YOUR_BOT_USERNAME>](https://t.me/olu_agent_bot)**
+2. Press **Start** (`/start`)
+3. Send any of these commands:
+   - **`/scout`** — Triggers a live scan of trending Solana DEX pools via CoinGecko's Megafilter.
+   - **`/audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`** — Runs a forensic liquidity & wash-trading audit on BONK.
+   - **Paste any Solana token mint address directly** (e.g., `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN`) to get an instant risk score and GeckoTerminal pool link.
+
+*(Note: Keep the Render web service warm by visiting the live dashboard URL once if the free tier has been idle).*
