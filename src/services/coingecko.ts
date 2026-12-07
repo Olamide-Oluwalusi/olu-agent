@@ -185,7 +185,7 @@ export async function auditSolanaToken(mint: string): Promise<TokenAuditReport> 
     verdict,
     redFlags,
     greenFlags,
-    geckoTerminalUrl: `https://geckoterminal.com{topPoolAddress || cleanMint}`,
+    geckoTerminalUrl: `https://geckoterminal.com/solana/pools/${topPoolAddress || cleanMint}`,
   };
 }
 

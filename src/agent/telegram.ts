@@ -57,34 +57,35 @@ export function startOluTelegramAgent() {
     bot.command("start", (ctx) =>
       ctx.reply(
         [
-          "🛡️ *Olu — Autonomous Solana Pool & Rug Intelligence Agent*",
+          "🛡️ <b>Olu — Autonomous Solana Pool &amp; Rug Intelligence Agent</b>",
           "",
-          "I monitor new Solana DEX pools via CoinGecko's on-chain Megafilter and audit token liquidity, wash-trading signals, and holder/trader diversity.",
+          "I monitor new Solana DEX pools via CoinGecko's on-chain Megafilter and audit token liquidity, wash-trading signals, and trader diversity.",
           "",
-          "*Commands:*",
-          "• `/audit <SOLANA_TOKEN_MINT>` — Deep forensic audit on any Solana token",
-          "• `/scout` — Run an instant live scan of trending new Solana pools",
-          "• Or simply paste any Solana token address directly in chat!",
+          "<b>Commands:</b>",
+          "• <code>/audit &lt;SOLANA_TOKEN_MINT&gt;</code> — Deep forensic audit on any Solana token",
+          "• <code>/scout</code> — Run an instant live scan of trending new Solana pools",
+          "• Or paste any raw Solana token address directly in chat!",
           "",
-          "_Powered by CoinGecko API_",
+          "<i>Powered by CoinGecko API</i>",
         ].join("\n"),
-        { parse_mode: "Markdown" }
+        { parse_mode: "HTML" }
       )
     );
 
     bot.command("audit", async (ctx) => {
       const mint = ctx.match?.trim();
       if (!mint) {
-        return ctx.reply("Please provide a Solana token mint address. Example:\n`/audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263`", {
-          parse_mode: "Markdown",
-        });
+        return ctx.reply(
+          "Please provide a Solana token mint address. Example:\n<code>/audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263</code>",
+          { parse_mode: "HTML" }
+        );
       }
 
       const waitMsg = await ctx.reply("🔍 Querying CoinGecko on-chain pools, trades & liquidity depth...");
       try {
         const { memo } = await runAuditPipeline(mint, "TELEGRAM_USER");
         await ctx.api.editMessageText(ctx.chat.id, waitMsg.message_id, memo, {
-          parse_mode: "Markdown",
+          parse_mode: "HTML",
           link_preview_options: { is_disabled: true },
         });
       } catch (err: any) {
@@ -104,7 +105,6 @@ export function startOluTelegramAgent() {
           return ctx.api.editMessageText(ctx.chat.id, waitMsg.message_id, "No qualifying pools found right now.");
         }
 
-        // Audit the top 2 discoveries immediately
         const results = [];
         for (const mint of mints.slice(0, 2)) {
           const { memo } = await runAuditPipeline(mint, "TELEGRAM_USER");
@@ -115,7 +115,7 @@ export function startOluTelegramAgent() {
           ctx.chat.id,
           waitMsg.message_id,
           results.join("\n\n──────────────\n\n"),
-          { parse_mode: "Markdown", link_preview_options: { is_disabled: true } }
+          { parse_mode: "HTML", link_preview_options: { is_disabled: true } }
         );
       } catch (err: any) {
         await ctx.api.editMessageText(
@@ -126,7 +126,6 @@ export function startOluTelegramAgent() {
       }
     });
 
-    // Also respond if user pastes a raw 32-44 char Base58 Solana address
     bot.on("message:text", async (ctx) => {
       const text = ctx.message.text.trim();
       if (/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(text)) {
@@ -134,7 +133,7 @@ export function startOluTelegramAgent() {
         try {
           const { memo } = await runAuditPipeline(text, "TELEGRAM_USER");
           await ctx.api.editMessageText(ctx.chat.id, waitMsg.message_id, memo, {
-            parse_mode: "Markdown",
+            parse_mode: "HTML",
             link_preview_options: { is_disabled: true },
           });
         } catch (err: any) {
@@ -154,7 +153,6 @@ export function startOluTelegramAgent() {
     console.log("⚠️ TELEGRAM_BOT_TOKEN not set — running Olu in Autonomous Scout + HTTP API mode.");
   }
 
-  // Autonomous Background Scout Loop (runs immediately on boot, then every N minutes)
   const runAutonomousCycle = async () => {
     try {
       console.log("📡 [Olu Scout] Scanning Solana pools via CoinGecko Megafilter...");
@@ -168,7 +166,7 @@ export function startOluTelegramAgent() {
 
         if (bot && alertChatId) {
           await bot.api.sendMessage(alertChatId, memo, {
-            parse_mode: "Markdown",
+            parse_mode: "HTML",
             link_preview_options: { is_disabled: true },
           });
         }
